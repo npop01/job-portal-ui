@@ -140,7 +140,7 @@ const Footer = () => {
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-gray-700/20 to-transparent h-px top-0"></div>
 
           <div className="flex flex-col md:flex-row justify-between items-center">
-            <div className="flex flex-wrap justify-center md:justify-start gap-6 text-sm text-gray-400 mb-6 md:mb-0">
+            <div className="relative flex flex-wrap justify-center md:justify-start gap-6 text-sm text-gray-400 mb-6 md:mb-0">
               <a className="group relative hover:text-white transition-colors duration-300">
                 <span className="relative z-10">Privacy Policy</span>
                 <div className="absolute inset-0 bg-gradient-to-r from-primary-600/20 to-purple-600/20 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -inset-2"></div>
@@ -149,10 +149,24 @@ const Footer = () => {
                 <span className="relative z-10">Terms of Service</span>
                 <div className="absolute inset-0 bg-gradient-to-r from-primary-600/20 to-purple-600/20 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -inset-2"></div>
               </a>
-              <a className="group relative hover:text-white transition-colors duration-300">
-                <span className="relative z-10">Cookie Policy</span>
-                <div className="absolute inset-0 bg-gradient-to-r from-primary-600/20 to-purple-600/20 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -inset-2"></div>
-              </a>
+              <div className="group/cookie md:relative">
+                <a
+                  tabIndex={0}
+                  aria-describedby="cookie-policy-tooltip"
+                  className="group relative block cursor-help hover:text-white transition-colors duration-300"
+                >
+                  <span className="relative z-10">Cookie Policy</span>
+                  <div className="absolute inset-0 bg-gradient-to-r from-primary-600/20 to-purple-600/20 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -inset-2"></div>
+                </a>
+                <div
+                  id="cookie-policy-tooltip"
+                  role="tooltip"
+                  className="absolute z-20 bottom-full inset-x-0 mb-4 md:inset-x-auto md:left-1/2 md:w-72 md:-translate-x-1/2 px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl shadow-lg text-xs leading-relaxed text-gray-300 text-center pointer-events-none invisible opacity-0 transition-all duration-300 group-hover/cookie:visible group-hover/cookie:opacity-100 group-focus-within/cookie:visible group-focus-within/cookie:opacity-100"
+                >
+                  We use cookies and similar browser storage to keep you signed
+                  in, remember your theme and save your job activity.
+                </div>
+              </div>
               <Link
                 to="/contact"
                 className="group relative hover:text-white transition-colors duration-300"
